@@ -76,7 +76,6 @@ ro.vendor.audio.sdk.ssr=false
 vendor.audio.tunnel.encode=false
 
 # Stamina mode
-vendor.smartstamina.touchreport=0
 
 ### XPERIAPARTS
 ro.vendor.xperiaparts.glove.node=/sys/devices/virtual/input/clearpad/glove
