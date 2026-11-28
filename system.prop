@@ -145,6 +145,9 @@ persist.data.wda.enable=true
 persist.rmnet.data.enable=true
 
 # Telephony
+# Default every SIM slot to LTE/WCDMA/GSM (9) instead of the platform default of WCDMA (3G).
+# The carrier props from /ocm are loaded later and can't override a read-only prop set here.
+ro.telephony.default_network=9,9
 ro.com.android.dataroaming=false
 telephony.lteOnCdmaDevice=0
 
