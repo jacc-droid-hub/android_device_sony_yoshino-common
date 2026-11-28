@@ -188,6 +188,7 @@ CUSTOM_APNS_FILE := $(PLATFORM_PATH)/config/apns.xml
 ### SEPOLICY
 include device/qcom/sepolicy-legacy-um/sepolicy.mk
 BOARD_SEPOLICY_DIRS += device/sony/yoshino-common/sepolicy/vendor
+BOARD_SEPOLICY_DIRS += hardware/sony/XperiaParts/sepolicy/vendor
 BOARD_PLAT_PRIVATE_SEPOLICY_DIR += device/sony/yoshino-common/sepolicy/private
 
 ### TREBLE

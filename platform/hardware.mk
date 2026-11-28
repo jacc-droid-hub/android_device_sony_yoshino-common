@@ -221,6 +221,5 @@ PRODUCT_PACKAGES += \
     wpa_supplicant \
     wpa_supplicant.conf
 
-### XPERIAPARTS
-PRODUCT_PACKAGES += \
-    XperiaParts
+### XPERIAPARTS (hardware/sony/XperiaParts)
+$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)

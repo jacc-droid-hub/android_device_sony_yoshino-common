@@ -78,6 +78,11 @@ vendor.audio.tunnel.encode=false
 # Stamina mode
 vendor.smartstamina.touchreport=0
 
+### XPERIAPARTS
+ro.vendor.xperiaparts.glove.node=/sys/devices/virtual/input/clearpad/glove
+ro.vendor.xperiaparts.stamina.node=/sys/devices/virtual/input/clearpad/stamina_mode
+ro.vendor.xperiaparts.ultradim.node=/sys/class/leds/wled/fs_curr_ua
+
 # Volume steps
 ro.config.media_vol_steps=30
 ro.config.vc_call_vol_steps=8
