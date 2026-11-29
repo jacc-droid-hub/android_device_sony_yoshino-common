@@ -81,11 +81,10 @@ vendor.audio.tunnel.encode=false
 ro.vendor.xperiaparts.glove.node=/sys/devices/virtual/input/clearpad/glove
 ro.vendor.xperiaparts.stamina.node=/sys/devices/virtual/input/clearpad/stamina_mode
 ro.vendor.xperiaparts.ultradim.node=/sys/class/leds/wled/fs_curr_ua
-# Panel refresh rate (Sony change_fps). Panels with the hybrid incell driver IC (lilac panel 8)
-# accept 42-60 Hz only: the porch field is 9 bits, and the touch scan leaves no room above 60.
-# The others set the line time and may take more. Rates a panel rejects leave it at 60.
+# Panel refresh rate (Sony change_fps), 60 Hz and below. Lilac panel 8 (hybrid incell) can't go
+# under ~42 Hz: its porch field is 9 bits. Rates a panel rejects leave it at 60.
 ro.vendor.xperiaparts.fps.node=/sys/devices/mdss_dsi_panel/change_fps
-ro.vendor.xperiaparts.fps.values=42,45,50,55,60,75,90,120
+ro.vendor.xperiaparts.fps.values=42,45,50,55,60
 ro.vendor.xperiaparts.fps.default=60
 
 # Volume steps
