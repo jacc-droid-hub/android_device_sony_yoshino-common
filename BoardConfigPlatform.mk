@@ -85,12 +85,12 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
 
 ### DEXPREOPT
-# Enable dexpreopt for everything to speed boot time
+# Enable dexpreopt for everything to speed boot time. Eng builds too: the stock camera
+# (SemcCameraUI with the Pie cacao client) crashes in ART's array allocation on its CameraAccess
+# thread when it runs JIT/interpreted, and only works when compiled ahead of time.
 ifeq ($(HOST_OS),linux)
-  ifneq ($(TARGET_BUILD_VARIANT),eng)
-      WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
-      WITH_DEXPREOPT := true
-  endif
+  WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
+  WITH_DEXPREOPT := true
 endif
 
 ### AUDIO
