@@ -47,3 +47,6 @@ allow vendor_init wpa_socket:dir setattr;
 
 # /dev/pts
 allow vendor_init devpts:chr_file rw_file_perms;
+
+# XperiaParts refresh rate: init.xperiaparts.rc writes /sys/devices/mdss_dsi_panel/change_fps
+allow vendor_init sysfs_dsi_panel:file w_file_perms;
