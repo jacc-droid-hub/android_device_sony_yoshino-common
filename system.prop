@@ -222,3 +222,8 @@ fw.show_multiuserui=0
 android.hardware.ram.low=true
 ro.config.ksm=true
 ro.config.zram=false
+
+# No CheckJNI on eng builds (user/userdebug builds don't use it either). The Pie vendor RIL
+# sends a string field with garbage bytes; CheckJNI aborts com.android.phone on it in a loop,
+# so no SIM ever shows up. Without it the bad bytes just become replacement characters.
+dalvik.vm.checkjni=false
