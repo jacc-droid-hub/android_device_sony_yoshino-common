@@ -63,8 +63,8 @@ PRODUCT_PACKAGES += \
     Tag
 
 ### OPENCUSTOMIZATIONSELECTOR
-PRODUCT_PACKAGES += \
-    CustomizationSelector
+# Carrier modem config mapping lives with the app (hardware/sony/XperiaParts)
+$(call inherit-product, hardware/sony/XperiaParts/CustomizationSelector/customizationselector.mk)
 
 ### REMOVE UNWANTED PACKAGES
 PRODUCT_PACKAGES += \
