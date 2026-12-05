@@ -39,6 +39,7 @@
 #include "vendor_init.h"
 #include "property_service.h"
 
+#include "sony_variant.h"
 #include "ta.h"
 
 using android::base::GetProperty;
@@ -133,4 +134,7 @@ void vendor_load_properties() {
         LOG(INFO) << "Loading properties from " << cust_path;
         load_properties_from_file(cust_path.c_str(), NULL);
     }
+
+    // ro.sony.variant, and "Xperia XZ1 Compact (G8441)" as the model.
+    sony_load_variant_properties();
 }

@@ -59,3 +59,6 @@ type sysfs_ufs, fs_type, sysfs_type;
 
 # vendor
 type ffu_firmware_file, file_type, vendor_file_type;
+
+# LTALabel (mounted at /lta-label, read by init for ro.sony.variant)
+type lta_label, fs_type;

@@ -17,7 +17,7 @@
 cc_library_static {
     name: "libinit_yoshino",
     recovery_available: true,
-    srcs: ["init_yoshino.cpp", "ta.cpp"],
+    srcs: ["init_yoshino.cpp", "sony_variant.cpp", "ta.cpp"],
     include_dirs: [
         "system/core/base/include",
         "system/core/init",
