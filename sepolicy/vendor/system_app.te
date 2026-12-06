@@ -16,3 +16,6 @@ allow system_app proc_pagetypeinfo:file r_file_perms;
 get_prop(system_app, wfd_prop)
 # dataservice_app
 get_prop(system_app, cnd_vendor_prop)
+
+# XperiaParts shows the SIM config id CustomizationSelector matched (persist.sys.sim_config_ids)
+get_prop(system_app, semc_sim_prop)
