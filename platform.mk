@@ -36,6 +36,10 @@ PRODUCT_PACKAGES += \
     fs_config_files \
     fs_config_dirs
 
+# No-op libidd for blobs that link Sony's IDD client (see libidd/idd.c)
+PRODUCT_PACKAGES += \
+    libidd
+
 # Enable dynamic partition size
 PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
 
