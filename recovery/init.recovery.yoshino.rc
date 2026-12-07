@@ -5,11 +5,6 @@ on fs
     wait /dev/block/platform/soc/1da4000.ufshc
     symlink /dev/block/platform/soc/1da4000.ufshc /dev/block/bootdevice
 
-on post-fs
-    # The clearpad touchscreen ignores input until its post probe runs, and it has to run
-    # before the display is first unblanked (as TWRP does it), so before recovery starts
-    write /sys/devices/virtual/input/clearpad/post_probe_start 1
-
 on boot
     write /config/usb_gadget/g1/idVendor 0x0fce
     write /config/usb_gadget/g1/idProduct 0x0${ro.vendor.usb.pid_suffix}
