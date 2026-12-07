@@ -6,6 +6,9 @@ on fs
     symlink /dev/block/platform/soc/1da4000.ufshc /dev/block/bootdevice
 
 on boot
+    # The clearpad touchscreen stays off until its post probe runs (Android's init.yoshino.rc
+    # starts it once filesystems are up); without it recovery has no touch
+    write /sys/devices/virtual/input/clearpad/post_probe_start 1
     write /config/usb_gadget/g1/idVendor 0x0fce
     write /config/usb_gadget/g1/idProduct 0x0${ro.vendor.usb.pid_suffix}
 
