@@ -18,6 +18,7 @@ PLATFORM_PATH := device/sony/yoshino-common
 
 PRODUCT_SOONG_NAMESPACES += \
     $(PLATFORM_PATH) \
+    device/sony/common \
     hardware/google/pixel
 
 QCOM_SOONG_NAMESPACE := $(PLATFORM_PATH)/hardware/qcom-caf
@@ -36,7 +37,7 @@ PRODUCT_PACKAGES += \
     fs_config_files \
     fs_config_dirs
 
-# No-op libidd for blobs that link Sony's IDD client (see libidd/idd.c)
+# No-op libidd for blobs that link Sony's IDD client (device/sony/common/libidd)
 PRODUCT_PACKAGES += \
     libidd
 
@@ -44,7 +45,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
 
 DEVICE_PACKAGE_OVERLAYS += \
-    $(PLATFORM_PATH)/overlay
+    $(PLATFORM_PATH)/overlay \
+    device/sony/common/overlay-lineage
 
 ### Additional native libraries
 PRODUCT_COPY_FILES += \
