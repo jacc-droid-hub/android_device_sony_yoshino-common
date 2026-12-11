@@ -370,4 +370,7 @@
          keep these the same as the lineage-sdk overlay -->
     <integer name="config_deviceHardwareKeys">96</integer>
     <integer name="config_deviceHardwareWakeKeys">96</integer>
+
+    <!-- Shutdown if the battery temperature exceeds (this value * 0.1) Celsius. -->
+    <integer name="config_shutdownBatteryTemperature">600</integer>
 </resources>

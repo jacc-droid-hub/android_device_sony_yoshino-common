@@ -128,7 +128,6 @@ USE_DEVICE_SPECIFIC_CAMERA := true
 TARGET_USES_QTI_CAMERA_DEVICE := true
 
 ### CHARGER
-WITH_LINEAGE_CHARGER := false
 # system/core/healthd/Android.mk
 BOARD_CHARGER_DISABLE_INIT_BLANK := true
 
@@ -183,7 +182,6 @@ OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 TARGET_PER_MGR_ENABLED := true
 TARGET_PROVIDES_QTI_TELEPHONY_JAR := true
 TARGET_USES_OLD_MNC_FORMAT := true
-CUSTOM_APNS_FILE := $(PLATFORM_PATH)/config/apns.xml
 
 ### SEPOLICY
 include device/qcom/sepolicy-legacy-um/sepolicy.mk

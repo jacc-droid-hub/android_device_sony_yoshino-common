@@ -23,10 +23,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     audio.bluetooth.default
 
-### CHARGER
-PRODUCT_PACKAGES += \
-    charger_res_images
-
 ### COVER
 PRODUCT_PACKAGES += \
     FlipFlap

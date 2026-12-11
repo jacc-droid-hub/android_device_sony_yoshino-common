@@ -84,7 +84,7 @@ ro.vendor.xperiaparts.ultradim.node=/sys/class/leds/wled/fs_curr_ua
 
 # Volume steps
 ro.config.media_vol_steps=30
-ro.config.vc_call_vol_steps=8
+ro.config.vc_call_vol_steps=11
 
 # VPP omx component for decoder disable
 # (enabled on stock, causes issues with e.g. 4k and 60fps playback)
@@ -184,7 +184,7 @@ persist.vendor.qti.telephony.vt_cam_interface=1
 persist.vendor.radio.aosp_usr_pref_sel=true
 
 # Power down sim in airplane mode disable
-persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.radio.apm_sim_not_pwdn=0
 
 # Power save functionality for modem
 persist.vendor.radio.add_power_save=1
