@@ -169,6 +169,9 @@ vendor.radio.atfwd.start=true
 persist.vendor.dpm.feature=1
 
 # IMS
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
 persist.radio.calls.on.ims=1
 persist.vendor.ims.vcel_rtcp_report=5
 persist.vendor.ims.disableUserAgent=1
