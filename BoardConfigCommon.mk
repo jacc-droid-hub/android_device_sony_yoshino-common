@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-PLATFORM_PATH := device/sony/yoshino-common
+COMMON_PATH := device/sony/yoshino-common
 
 ### BOARD
 BOARD_USES_QCOM_HARDWARE := true
@@ -115,7 +115,7 @@ USE_LEGACY_AUDIO_DAEMON := false
 USE_LEGACY_AUDIO_MEASUREMENT := false
 
 ### BLUETOOTH
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(PLATFORM_PATH)/bluetooth
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(COMMON_PATH)/bluetooth
 BOARD_HAVE_BLUETOOTH_QCOM := true
 
 ### BUILD_COPY_HEADERS ALLOWED
@@ -133,7 +133,7 @@ BOARD_CHARGER_DISABLE_INIT_BLANK := true
 
 ### DISPLAY
 USE_DEVICE_SPECIFIC_DISPLAY := true
-DEVICE_SPECIFIC_DISPLAY_PATH := $(PLATFORM_PATH)/hardware/qcom-caf/display
+DEVICE_SPECIFIC_DISPLAY_PATH := $(COMMON_PATH)/hardware/qcom-caf/display
 TARGET_USES_HWC2 := true
 TARGET_USES_GRALLOC1 := true
 
@@ -145,8 +145,8 @@ TARGET_HW_DISK_ENCRYPTION := true
 
 ### FILESYSTEM
 TARGET_FS_CONFIG_GEN := \
-    $(PLATFORM_PATH)/fs/config.aid \
-    $(PLATFORM_PATH)/fs/config.fs
+    $(COMMON_PATH)/fs/config.aid \
+    $(COMMON_PATH)/fs/config.fs
 
 ### GRAPHICS
 USE_OPENGL_RENDERER := true
@@ -154,25 +154,25 @@ TARGET_USES_ION := true
 
 ### HIDL
 BOARD_VNDK_VERSION := current
-DEVICE_FRAMEWORK_MANIFEST_FILE := $(PLATFORM_PATH)/framework_manifest.xml
-DEVICE_MANIFEST_FILE := $(PLATFORM_PATH)/manifest.xml
-DEVICE_MATRIX_FILE := $(PLATFORM_PATH)/compatibility_matrix.xml
+DEVICE_FRAMEWORK_MANIFEST_FILE := $(COMMON_PATH)/framework_manifest.xml
+DEVICE_MANIFEST_FILE := $(COMMON_PATH)/manifest.xml
+DEVICE_MATRIX_FILE := $(COMMON_PATH)/compatibility_matrix.xml
 
 ### INIT
-TARGET_INIT_VENDOR_LIB := //$(PLATFORM_PATH):libinit_yoshino
+TARGET_INIT_VENDOR_LIB := //$(COMMON_PATH):libinit_yoshino
 TARGET_RECOVERY_DEVICE_MODULES := libinit_yoshino
 
 ### PROPS
-TARGET_ODM_PROP += $(PLATFORM_PATH)/odm.prop
+TARGET_ODM_PROP += $(COMMON_PATH)/odm.prop
 # This is a reset, add more in devices if needed
-TARGET_SYSTEM_PROP := $(PLATFORM_PATH)/system.prop
-TARGET_VENDOR_PROP := $(PLATFORM_PATH)/vendor.prop
+TARGET_SYSTEM_PROP := $(COMMON_PATH)/system.prop
+TARGET_VENDOR_PROP := $(COMMON_PATH)/vendor.prop
 
 ### RECOVERY
 ifneq ($(filter maple maple_dsds, $(TARGET_DEVICE)),)
-TARGET_RECOVERY_FSTAB := $(PLATFORM_PATH)/recovery/fstab_maple.recovery
+TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/recovery/fstab_maple.recovery
 else
-TARGET_RECOVERY_FSTAB := $(PLATFORM_PATH)/recovery/fstab.recovery
+TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/recovery/fstab.recovery
 endif
 
 ### RENDERSCRIPT
