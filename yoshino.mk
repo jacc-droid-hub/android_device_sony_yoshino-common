@@ -400,9 +400,10 @@ PRODUCT_PACKAGES += \
     android.hardware.thermal@1.1-impl \
     android.hardware.thermal@1.0-service
 
-# USB
+# USB: the full HAL like stock (dual_role_usb from the PD policy engine), so Settings can
+# offer power/data role swaps; the .basic stub always reports a fixed device-only port.
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.0-service.basic
+    android.hardware.usb@1.0-service
 
 # USB TRUST HAL
 PRODUCT_PACKAGES += \

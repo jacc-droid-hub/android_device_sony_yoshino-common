@@ -11,11 +11,11 @@ on boot
 
 on property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x0${ro.vendor.usb.pid_suffix}
+    write /config/usb_gadget/g1/idProduct 0x3${ro.vendor.usb.pid_suffix}
 
 on property:sys.usb.config=sideload && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x0${ro.vendor.usb.pid_suffix}
+    write /config/usb_gadget/g1/idProduct 0x3${ro.vendor.usb.pid_suffix}
 
 on property:sys.usb.config=fastboot && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/idVendor 0x0fce
