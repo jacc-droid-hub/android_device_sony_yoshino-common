@@ -25,6 +25,7 @@ CLEAN_VENDOR=true
 
 SECTION=
 KANG=
+ONLY_DEVICE=false
 
 while [ "${#}" -gt 0 ]; do
     case "${1}" in
@@ -33,6 +34,11 @@ while [ "${#}" -gt 0 ]; do
                 ;;
         -k | --kang )
                 KANG="--kang"
+                ;;
+        # Leave vendor/sony/yoshino-common alone: for a phone whose stock firmware isn't the
+        # common blobs' source (they come from the XZ1 Compact, see proprietary-files.txt)
+        -d | --only-device )
+                ONLY_DEVICE=true
                 ;;
         -s | --section )
                 SECTION="${2}"; shift
@@ -48,6 +54,8 @@ done
 if [ -z "${SRC}" ]; then
     SRC="adb"
 fi
+
+if [ "${ONLY_DEVICE}" != true ]; then
 
 # Initialize the helper for common
 setup_vendor "${DEVICE_COMMON}" "${VENDOR}" "${LINEAGE_ROOT}" true "${CLEAN_VENDOR}"
@@ -90,6 +98,8 @@ fix_product_path product/etc/permissions/telephonyservice.xml
 #
 # Blobs fixup end
 #
+
+fi
 
 if [ -s "${MY_DIR}/../${DEVICE}/proprietary-files.txt" ]; then
     # Reinitialize the helper for device; sourcing the device script defines its device_fixups
