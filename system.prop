@@ -45,6 +45,10 @@ ro.bluetooth.wipower=true
 ro.charger.enable_suspend=true
 
 ### DISPLAY
+# Assertive display
+ro.qcom.ad=1
+ro.vendor.display.ad=1
+ro.vendor.display.ad.sdr_calib_data=/vendor/etc/ad_calib.cfg
 ro.vendor.display.sensortype=2
 
 # CABL
