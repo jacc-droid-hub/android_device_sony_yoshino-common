@@ -20,7 +20,6 @@ $(call inherit-product, vendor/sony/yoshino-common/yoshino-common-vendor.mk)
 
 PRODUCT_SOONG_NAMESPACES += \
     $(COMMON_PATH) \
-    device/sony/common \
     hardware/google/pixel
 
 QCOM_SOONG_NAMESPACE := $(COMMON_PATH)/hardware/qcom-caf
@@ -39,16 +38,11 @@ PRODUCT_PACKAGES += \
     fs_config_files \
     fs_config_dirs
 
-# No-op libidd for blobs that link Sony's IDD client (device/sony/common/libidd)
-PRODUCT_PACKAGES += \
-    libidd
-
 # Enable dynamic partition size
 PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
 
 DEVICE_PACKAGE_OVERLAYS += \
-    $(COMMON_PATH)/overlay \
-    device/sony/common/overlay-lineage
+    $(COMMON_PATH)/overlay
 
 ### Additional native libraries
 PRODUCT_COPY_FILES += \
@@ -288,12 +282,8 @@ PRODUCT_PACKAGES += \
     Tag
 
 ### OPENCUSTOMIZATIONSELECTOR
-# Carrier modem config mapping lives with the app (hardware/sony/XperiaParts)
-$(call inherit-product, hardware/sony/XperiaParts/CustomizationSelector/customizationselector.mk)
-
-### REMOVE UNWANTED PACKAGES
-PRODUCT_PACKAGES += \
-    RemovePackages
+# Carrier modem config mapping lives with the app (hardware/sony/XperiaModules)
+$(call inherit-product, hardware/sony/XperiaModules/CustomizationSelector/customizationselector.mk)
 
 # PERFD (DUMMY)
 PRODUCT_PACKAGES += \
@@ -447,8 +437,8 @@ PRODUCT_PACKAGES += \
     wpa_supplicant \
     wpa_supplicant.conf
 
-### XPERIAPARTS (hardware/sony/XperiaParts)
-$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
+### XPERIAMODULES (hardware/sony/XperiaModules): XperiaParts, libidd, RemovePackages, call-recording overlay
+$(call inherit-product, hardware/sony/XperiaModules/xperiamodules.mk)
 
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/config/init/init.yoshino.ims.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.yoshino.ims.rc \
