@@ -1192,6 +1192,7 @@ vendor/lib64/libwfdhdcpcp.so|03c05652a41db0709effacc6d8cea627fb2492f4
 # watchdog-crashes (DOG_HB) on some carriers with the old libril-qc-qmi-1 RIL. qcrild loads the nile
 # libraries from vendor/lib64/nileril (LD_LIBRARY_PATH in its init service), so the other yoshino
 # daemons keep their own versions. netmgrd stays yoshino's: nile's cannot open QMI WDS clients here.
+# hardware/netmgr-shim (preloaded into qcrild) bridges the netmgr route lookup struct between the two.
 vendor/bin/hw/qcrild|aa1cd1fea100045293e270a27012a56eac73bce5
 vendor/lib64/libconfigdb.so:vendor/lib64/nileril/libconfigdb.so|7a1880143978189ef580617b94f184fe7af32796
 vendor/lib64/libdiag.so:vendor/lib64/nileril/libdiag.so|06d8cd6b49b1005a731e19b8ec8cbb677b375f2e

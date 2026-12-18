@@ -193,6 +193,7 @@ PRODUCT_PACKAGES += \
 
 ### RIL
 PRODUCT_PACKAGES += \
+    libnetmgr_nile_shim \
     libprotobuf-cpp-full
 
 ### SYSTEM LIBS
