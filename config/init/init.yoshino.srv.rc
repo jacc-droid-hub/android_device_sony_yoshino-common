@@ -201,15 +201,24 @@ service vendor.port-bridge /system/vendor/bin/port-bridge
     group radio system inet
     oneshot
 
-service vendor.ril-daemon2 /vendor/bin/hw/rild -c 2
+# nile's qcrild (it serves IRadio 1.4 and Sony's ISomcHook); its libraries live in vendor/lib64/nileril.
+service vendor.qcrild /vendor/bin/hw/qcrild
+    class main
+    user radio
+    setenv LD_LIBRARY_PATH /vendor/lib64/nileril
+    group radio cache inet misc audio log readproc wakelock oem_2901 oem_2993
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+
+service vendor.qcrild2 /vendor/bin/hw/qcrild -c 2
     class main
     user radio
     disabled
-    group radio cache inet misc audio sdcard_r sdcard_rw diag oem_2901 log oem_2993
+    setenv LD_LIBRARY_PATH /vendor/lib64/nileril
+    group radio cache inet misc audio log readproc wakelock oem_2901 oem_2993
     capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
 
 on property:persist.radio.multisim.config=dsds
-    enable vendor.ril-daemon2
+    enable vendor.qcrild2
 
 service vendor.rmt_storage /vendor/bin/rmt_storage
     class core
@@ -222,7 +231,7 @@ service vendor.tftp_server /vendor/bin/tftp_server
     user root
 
 on property:vold.decrypt=trigger_restart_framework
-    start ril-daemon
+    start vendor.qcrild
     start vendor.ipacm
     start vendor.dataqti
     start vendor.dataadpl

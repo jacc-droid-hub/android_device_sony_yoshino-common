@@ -181,7 +181,8 @@ OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 ### RIL
 TARGET_PER_MGR_ENABLED := true
 TARGET_PROVIDES_QTI_TELEPHONY_JAR := true
-TARGET_USES_OLD_MNC_FORMAT := true
+# nile's qcrild replaces AOSP rild + libril-qc-qmi-1
+ENABLE_VENDOR_RIL_SERVICE := true
 
 ### SEPOLICY
 include device/qcom/sepolicy-legacy-um/sepolicy.mk

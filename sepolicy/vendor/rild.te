@@ -12,3 +12,6 @@ set_prop(rild, vendor_radio_prop)
 
 allow rild vendor_shell_exec:file execute_no_trans;
 allow rild vendor_toolbox_exec:file execute_no_trans;
+
+# Sony SomcHook (served by qcrild)
+allow rild somc_hw_radio_hwservice:hwservice_manager add;
