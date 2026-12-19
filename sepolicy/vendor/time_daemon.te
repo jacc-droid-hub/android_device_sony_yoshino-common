@@ -1,3 +1,0 @@
-# time_daemon.te
-
-allow time_daemon self:capability { setgid setuid };
