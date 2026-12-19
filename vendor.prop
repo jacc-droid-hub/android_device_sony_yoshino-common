@@ -239,3 +239,9 @@ ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery
 
 # Pause NFC polling while the camera is open (CameraServiceProxy), as stock does on most Xperias
 ro.camera.notify_nfc=1
+
+# XperiaParts battery mode: msm_performance caps per core (little 0-3: 1900800 max, big 4-7:
+# 2457600 max). Cooler caps the big cores at 1881600, antoniu200's boot-time heat limit; battery
+# saving caps both clusters around 1.5 GHz.
+ro.vendor.xperiaparts.cpucap.cool=0:4294967295 1:4294967295 2:4294967295 3:4294967295 4:1881600 5:1881600 6:1881600 7:1881600
+ro.vendor.xperiaparts.cpucap.saver=0:1478400 1:1478400 2:1478400 3:1478400 4:1497600 5:1497600 6:1497600 7:1497600
