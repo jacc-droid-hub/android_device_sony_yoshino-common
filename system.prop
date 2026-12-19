@@ -227,3 +227,8 @@ ro.config.zram=false
 # sends a string field with garbage bytes; CheckJNI aborts com.android.phone on it in a loop,
 # so no SIM ever shows up. Without it the bad bytes just become replacement characters.
 dalvik.vm.checkjni=false
+
+# The modem doesn't report SIM tray changes; telephony follows the kernel's sim_detect switch
+# instead (Sony SIM detect, build-lineage base/telephony-sony-sim-detect.patch).
+ro.telephony.sony_sim_detect=true
+
