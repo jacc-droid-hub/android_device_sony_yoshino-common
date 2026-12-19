@@ -188,6 +188,7 @@ ENABLE_VENDOR_RIL_SERVICE := true
 include device/qcom/sepolicy-legacy-um/sepolicy.mk
 BOARD_SEPOLICY_DIRS += device/sony/yoshino-common/sepolicy/vendor
 BOARD_SEPOLICY_DIRS += hardware/sony/XperiaModules/sepolicy/vendor
+BOARD_PLAT_PRIVATE_SEPOLICY_DIR += hardware/sony/XperiaModules/sepolicy/private
 BOARD_PLAT_PRIVATE_SEPOLICY_DIR += device/sony/yoshino-common/sepolicy/private
 
 ### TREBLE
