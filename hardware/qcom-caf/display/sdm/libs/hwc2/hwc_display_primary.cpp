@@ -155,6 +155,9 @@ void HWCDisplayPrimary::ProcessBootAnimCompleted() {
     if (display_intf_) {
       display_intf_->ApplyDefaultDisplayMode();
       RestoreColorTransform();
+      // The default mode replaces any user color balance set before it (LiveDisplay's
+      // panel calibration): tell it to apply again
+      property_set("vendor.display.default_mode_applied", "1");
     }
   }
 }
