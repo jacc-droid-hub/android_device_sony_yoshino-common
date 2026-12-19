@@ -42,3 +42,14 @@ if [ "$boot_reason" = "3" ] || [ "$reboot_reason" = "true" ]; then
 else
     setprop ro.vendor.alarm_boot false
 fi
+
+# Keep the display and GPU interrupts on fixed big cores instead of letting msm_irqbalance move
+# them between cores (msm_irqbalance.conf ignores them: hwirq 115 MDSS/msm_drm, 332 kgsl), after
+# sony-msm89xx-development "Don't balance mdss or kgsl IRQs". Display on CPU 7, GPU on CPU 6.
+pin_irq() {
+    for irq in $(grep -E " $1\$" /proc/interrupts | cut -d: -f1); do
+        echo $2 > /proc/irq/${irq// /}/smp_affinity_list
+    done
+}
+pin_irq "(MDSS|msm_drm)" 7
+pin_irq "kgsl-3d0" 6
