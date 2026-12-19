@@ -106,7 +106,7 @@ lib64/vendor.display.postproc@1.0.so
 lib64/vendor.qti.hardware.qdutils_disp@1.0.so
 
 # DPM - from cheeseburger - QKQ1.191014.012
-etc/customization/settings/defaults/dpm.conf:etc/dpm.conf
+etc/customization/settings/defaults/dpm.conf:product/etc/dpm/dpm.conf
 framework/tcmclient.jar|6ef9ca98f67c144fc8ae941bb3a47f99cbd93098
 product/bin/dpmd|fc5f8692c9710aae101b450bd0fc418e58be6552
 product/etc/init/dpmd.rc|7f95195a89fddce06b93006a737701270e91f669
