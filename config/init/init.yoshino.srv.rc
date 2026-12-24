@@ -203,6 +203,8 @@ service vendor.port-bridge /system/vendor/bin/port-bridge
 
 # nile's qcrild (it serves IRadio 1.4 and Sony's ISomcHook); its libraries live in vendor/lib64/nileril.
 # libnetmgr_nile_shim translates yoshino netmgrd's route lookup replies to nile's layout.
+# It also skips a five second wait for a message yoshino's modem doesn't have, during which Android's
+# IMS settings were refused.
 service vendor.qcrild /vendor/bin/hw/qcrild
     class main
     user radio
