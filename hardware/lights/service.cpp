@@ -16,6 +16,7 @@
  */
 
 #include "Light.h"
+#include "ThermalLimitListener.h"
 #include <android-base/logging.h>
 #include <android/hardware/light/2.0/ILight.h>
 #include <hidl/HidlSupport.h>
@@ -25,13 +26,13 @@ using android::NO_ERROR;
 using android::sp;
 using android::hardware::configureRpcThreadpool;
 using android::hardware::joinRpcThreadpool;
-using android::hardware::light::V2_0::ILight;
 using android::hardware::light::V2_0::implementation::Light;
+using android::hardware::light::V2_0::implementation::startThermalLimitListener;
 
 int main()
 {
     LOG(INFO) << __func__ << " : Start HAL";
-    android::sp<ILight> light = new Light();
+    android::sp<Light> light = new Light();
 
     configureRpcThreadpool(1, true /*callerWillJoin*/);
 
@@ -41,6 +42,7 @@ int main()
             LOG(ERROR) << "Cannot start Light service: " << rc;
             return rc;
         }
+        startThermalLimitListener(light);
     } else {
         LOG(ERROR) << "Can't create instance of Light, nullptr";
     }

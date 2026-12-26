@@ -19,6 +19,7 @@
 #include "Light.h"
 #include <android-base/logging.h>
 #include <cutils/properties.h>
+#include <algorithm>
 #include <fstream>
 #include <stdexcept>
 #include <thread>
@@ -204,14 +205,32 @@ bool Light::setLightBacklight(const LightState &state) {
     }
 
     if (status) {
-        if (brightness && mBacklightMax > 0) {
-            // Scale by max brightness but make sure the min and max values are 1 and max_lcd_brightness
-            brightness = (brightness == 255) ? mBacklightMax : scaleBrightness(brightness - 1, mBacklightMax) + 1;
-        }
-        status = write(mLcdFile.c_str(), brightness);
+        mBacklightBrightness = brightness;
+        status = writeBacklightLocked();
     }
 
     return !cannotHandlePersistence && status;
+}
+
+bool Light::writeBacklightLocked() {
+    int brightness = std::min(mBacklightBrightness, mThermalLimit);
+    if (brightness && mBacklightMax > 0) {
+        // Scale by max brightness but make sure the min and max values are 1 and max_lcd_brightness
+        brightness = (brightness == 255) ? mBacklightMax : scaleBrightness(brightness - 1, mBacklightMax) + 1;
+    }
+    return write(mLcdFile.c_str(), brightness);
+}
+
+void Light::setThermalLimit(int limit) {
+    std::lock_guard<std::mutex> lock(mLcdLock);
+
+    if (limit == mThermalLimit)
+        return;
+    LOG(INFO) << "Thermal backlight limit " << mThermalLimit << " -> " << limit;
+    mThermalLimit = limit;
+    // Nothing to redo until Android has set a brightness
+    if (mBacklightBrightness >= 0)
+        writeBacklightLocked();
 }
 
 bool write_lut(const char* file, int brightness) {

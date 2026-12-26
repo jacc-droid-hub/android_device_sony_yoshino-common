@@ -18,7 +18,7 @@ cc_binary {
     relative_install_path: "hw",
     init_rc: ["android.hardware.light@2.0-service.yoshino.rc"],
     vintf_fragments: ["android.hardware.light@2.0-service.yoshino.xml"],
-    srcs: ["service.cpp", "Light.cpp"],
+    srcs: ["service.cpp", "Light.cpp", "ThermalLimitListener.cpp"],
     cflags: [
         "-Wall",
         "-Werror",

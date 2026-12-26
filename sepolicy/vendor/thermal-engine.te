@@ -4,9 +4,8 @@ allow thermal-engine hwservicemanager:binder call;
 
 get_prop(thermal-engine, hwservicemanager_prop)
 
-#/dev/socket/illumination
-unix_socket_connect(thermal-engine, illumination, illumination_service)
-allow thermal-engine illumination_socket:sock_file write;
+# /dev/socket/illumination: screen dimming when hot, handled by our light HAL
+unix_socket_connect(thermal-engine, illumination, hal_light_default)
 
 # /tmp/test_sensor.in
 allow thermal-engine tmpfs:dir rw_dir_perms;

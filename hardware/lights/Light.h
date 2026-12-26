@@ -43,6 +43,9 @@ public:
     Return<Status> setLight(Type type, const LightState &state) override;
     Return<void> getSupportedTypes(getSupportedTypes_cb _hidl_cb) override;
 
+    // Highest backlight brightness (1-255) allowed while the phone is hot, 255 = no limit
+    void setThermalLimit(int limit);
+
 private:
     struct Color {
         Color() = default;
@@ -53,6 +56,9 @@ private:
     std::mutex mLock, mLcdLock;
     std::string mLcdFile;
     int mBacklightMax = 0;
+    // Last brightness (0-255) Android asked for, -1 = none yet
+    int mBacklightBrightness = -1;
+    int mThermalLimit = 255;
     // Max values for the RGB LED(s)
     Color mMaxSingle, mMaxMix;
 
@@ -65,6 +71,7 @@ private:
     hidl_vec<Type> mSupportedTypes;
 
     bool setLightBacklight(const LightState &state);
+    bool writeBacklightLocked();
     bool setLightBattery(const LightState &state);
     bool setLightNotifications(const LightState &state);
     Status setLightButtons(const LightState &state);
