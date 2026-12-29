@@ -80,6 +80,12 @@ grep -q "restorecon /persist/wlan" "${COMMON_BLOB_ROOT}"/vendor/etc/init/taimpor
 sed -i 's/version\=\"2\.0\"/version\=\"1\.0\"/g' "${COMMON_BLOB_ROOT}"/product/etc/permissions/vendor.qti.hardware.data.connection-V1.0-java.xml
 sed -i 's/version\=\"2\.0\"/version\=\"1\.0\"/g' "${COMMON_BLOB_ROOT}"/product/etc/permissions/vendor.qti.hardware.data.connection-V1.1-java.xml
 
+# Play music (app type 0x11130) through Qualcomm's SA+ chain (0x1000ffff) instead of Sony's
+# (0x10002101). It has the equalizer, bass boost and virtualizer, and it is the only one the
+# kernel lets them run on.
+LC_ALL=C sed -i "s/\x30\x11\x01\x00\x01\x21\x00\x10/\x30\x11\x01\x00\xff\xff\x00\x10/" \
+    "${COMMON_BLOB_ROOT}"/vendor/etc/acdbdata/Sony/Sony_yoshino_Global_cal.acdb
+
 # Fix product path
 function fix_product_path () {
     sed -i \
