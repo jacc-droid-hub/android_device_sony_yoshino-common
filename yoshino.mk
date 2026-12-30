@@ -331,7 +331,8 @@ PRODUCT_PACKAGES += \
 
 # FINGERPRINT
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.1
+    android.hardware.biometrics.fingerprint@2.1 \
+    libfpc_held_finger_shim
 
 # GNSS
 PRODUCT_PACKAGES += \

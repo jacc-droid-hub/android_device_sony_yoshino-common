@@ -1,0 +1,14 @@
+cc_library_shared {
+    name: "libfpc_held_finger_shim",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["fpc_held_finger_shim.c"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
