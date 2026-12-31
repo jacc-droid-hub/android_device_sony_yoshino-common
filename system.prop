@@ -229,10 +229,10 @@ ro.config.zram=false
 dalvik.vm.checkjni=false
 
 # The modem doesn't report SIM tray changes; telephony follows the kernel's sim_detect switch
-# instead (Sony SIM detect, build-lineage base/telephony-sony-sim-detect.patch).
+# instead (Sony SIM detect, build-lineage: telephony-sony-sim-detect).
 ro.telephony.sony_sim_detect=true
 # When the modem misses LTE at start-up it stops searching while Wi-Fi is on; make it search again
-# (build-lineage base/telephony-search-again-on-iwlan.patch).
+# (build-lineage: telephony-search-again-on-iwlan).
 ro.telephony.search_again_on_iwlan=true
 
 # Memory: the kernel low memory killer is off; lmkd kills through PSI (/proc/pressure/memory)
